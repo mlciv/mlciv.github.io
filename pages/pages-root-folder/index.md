@@ -40,7 +40,7 @@ We advance **natural language processing** and **machine learning** toward trust
 - 04/2026: Our paper on "[LLM-Powered Multi-Agent Attacks on Cooperative Spectrum Sensing](https://mlciv.com/papers/cai2026icccn.pdf)" is accepted to [ICCCN 2026](http://www.icccn.org/index.html).
 - 04/2026: Our paper on multimodal LLM for material science [MatterChat](https://www.nature.com/articles/s42256-026-01214-y) is accepted to [Nature Machine Intelligence](https://www.nature.com/natmachintell/)!
 - 02/2026: Congratulations to Cuong and Masiko for receving Undergraduate Research Opportunities Program (UROP) fellowship for Spring 2026!
-- 01/2026: Our paper on "Translation via Annotation: A Computational Study of Translating Classical Chinese into Japanese" got accepted to EACL'2026 Main Conference.
+- 01/2026: Our paper "[Translation via Annotation: A Computational Study of Translating Classical Chinese into Japanese](https://aclanthology.org/2026.eacl-long.285/)" got accepted to EACL'2026 Main Conference.
 - 11/2025: Thanks for Thinking Machines for the [Tinker Teaching Grant](https://thinkingmachines.ai/blog/tinker-research-and-teaching-grants/)! 
 - 11/2025: Invited Talk on "Decoding Classroom Dialogue: Discourse Analysis in STEM Education" at Rice University [Ken Kennedy Institute AI Seminar Series](https://events.rice.edu/event/ai-seminar-2025-cao)
 - 11/2025: New preprint "Translation via Annotation: A Computational Study of Translating Classical Chinese into Japanese" is now available on [arXiv](https://arxiv.org/abs/2511.05239).
@@ -50,7 +50,7 @@ We advance **natural language processing** and **machine learning** toward trust
 - 09/2025: Our collaborative proposal on semic simulation was awarded by Nvidia for 4 Max-Q GPUs.
 - 09/2025: Our proposal on Small Language Model awarded by NSF ACCESS for GPU Credits.
 - 08/2025: Thrilled to share that [our paper using state space model for reservoir release](https://www.sciencedirect.com/science/article/abs/pii/S0022169425014830?via%3Dihub) has been accepted in Journal of Hydrology. Grateful to my coauthors for guiding me into the hydrology journey alongside AI.
-- 08/2025: One paper on frame semantics and LLM got accepted to EMNLP'2025 Main Conference!
+- 08/2025: Our paper "[Do LLMs Encode Frame Semantics? Evidence from Frame Identification](https://aclanthology.org/2025.emnlp-main.1499/)" got accepted to EMNLP'2025 Main Conference!
 - 08/2025: Congratulations to Tiffany and Ava for receiving the Undergraduate Engineering Research Fellowship for Fall 2025!
 - 07/2025: One paper on "AQUAH: Automatic Quantification and Unified Agent in Hydrology" got accepted to [ICCV'2025 Workshop on Sustainability with Earth observation and AI](https://sustain-eo-ai.github.io/).
 - 05/2025: Congratulations to Masiko Mamba on being awarded the Undergraduate Engineering Research Fellowship for Summer 2025.
