@@ -2683,6 +2683,8 @@
     {% assign badge_class = 'ieee-icsc' %}
   {% elsif conference_type contains 'l@s' %}
     {% assign badge_class = 'l-s' %}
+  {% elsif conference_type contains 'jmir' %}
+    {% assign badge_class = 'jmir' %}
   {% else %}
     {% assign badge_class = '' %}
   {% endif %}

@@ -4125,3 +4125,6 @@
 
 /* Hydrology / Earth Science (teal) - topic-based, applied via per-entry badge={hydro} regardless of venue */
 .conference-badge.hydro { background: linear-gradient(135deg, #16a085 0%, #117a65 100%); }
+
+/* JMIR journals (blue, like other journals) */
+.conference-badge.jmir { background: linear-gradient(135deg, #3498db 0%, #2980b9 100%); }
