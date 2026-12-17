@@ -20,6 +20,7 @@ We advance **natural language processing** and **machine learning** toward trust
 - Robust deployment and evaluation of trustworthy AI
 
 # News  
+- 12/2026: Our collaborative paper "[BISKY: Dynamic Bipartite Coordination for Open Multi-Agent Energy Systems](https://openreview.net/forum?id=MeptIopX85)" is accepted to [ICLR 2027](https://iclr.cc/Conferences/2027)!
 - 11/2026: Congratulations to Addison Lin for receiving an Undergraduate Research Opportunities Program (UROP) Fellowship for Spring 2027!
 - 10/2026: Our paper "[Large Language Models (LLMs) in Mental Health: Scoping Review of Clinical Promise, Human Factors, and Implementation Challenges](https://doi.org/10.2196/101785)" is accepted to [JMIR Mental Health](https://mental.jmir.org/)!
 - 09/2026: Our project "Input Rewriting for Dialog Act Tagging" was awarded a computing allocation through the [NAIRR Pilot](https://nairrpilot.org/)!
