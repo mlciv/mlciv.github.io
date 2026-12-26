@@ -11,14 +11,10 @@ header : no
 .fund-stats a { display:flex; flex-direction:column; align-items:center; min-width:150px; padding:12px 20px; border:1px solid #e3e3e3; border-radius:8px; text-decoration:none; color:#333; background:#fff; }
 .fund-stats .num { font-size:1.8em; font-weight:700; line-height:1.1; color:#2a3150; }
 .fund-stats .lbl { font-size:0.85em; color:#666; }
-.funder-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); gap:12px; margin:0 0 28px; }
-.funder { display:flex; align-items:center; gap:16px; padding:12px 16px; border:1px solid #e3e3e3; border-radius:8px; background:#fff; }
-.funder-logo { flex-shrink:0; width:160px; height:64px; display:flex; align-items:center; justify-content:center; border:1px solid #e3e3e3; border-radius:6px; background:#fff; overflow:hidden; }
-.funder-logo img { width:100%; height:100%; padding:6px 10px; object-fit:contain; margin:0; }
-.funder-text { display:flex; flex-direction:column; gap:2px; min-width:0; }
-.funder-name { font-weight:700; }
-.funder-count { font-size:0.9em; color:#555; }
-.funder-program { font-size:0.85em; color:#777; }
+.funder-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(170px, 1fr)); gap:14px; margin:0 0 28px; }
+.funder { display:flex; align-items:center; justify-content:center; height:96px; padding:18px 22px; border:1px solid #e3e3e3; border-radius:8px; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,0.04); transition:transform .15s, box-shadow .15s; }
+.funder:hover { transform:translateY(-2px); box-shadow:0 6px 16px rgba(0,0,0,0.08); }
+.funder img { width:100%; height:100%; object-fit:contain; margin:0; }
 @media (max-width:600px) { .funder-grid { grid-template-columns:1fr; } }
 </style>
 
@@ -32,45 +28,18 @@ Research funding and computing support by sponsor.
 ## Grants & Funding {#grants}
 
 <div class="funder-grid">
-  <div class="funder">
-    <div class="funder-logo"><img src="/assets/img/awards/icast.png" alt=""></div>
-    <div class="funder-text"><span class="funder-name"><a href="https://www.ou.edu/icast/">OU ICAST</a></span><span class="funder-count">1 award · 2026</span><span class="funder-program">2026 Seed Grant</span></div>
-  </div>
-  <div class="funder">
-    <div class="funder-logo"><img src="/assets/img/awards/nsf.png" alt=""></div>
-    <div class="funder-text"><span class="funder-name"><a href="https://www.ou.edu/research-norman/centers-institutes/cross-cutting-foundations/art-translational-research">NSF ART InTRO</a></span><span class="funder-count">1 award · 2026</span><span class="funder-program">Scoping Translational Research grant</span></div>
-  </div>
-  <div class="funder">
-    <div class="funder-logo"><img src="/assets/img/awards/aces.png" alt=""></div>
-    <div class="funder-text"><span class="funder-name"><a href="https://acesonline.net/aces-research-grant-news/">ACES</a></span><span class="funder-count">1 award · 2026</span><span class="funder-program">2026 Small Grant</span></div>
-  </div>
-  <div class="funder">
-    <div class="funder-logo"><img src="/assets/img/awards/oulibraries.png" alt=""></div>
-    <div class="funder-text"><span class="funder-name"><a href="https://libraries.ou.edu/our-libraries/news/ou-libraries-awards-alternative-textbook-grants">OU Libraries</a></span><span class="funder-count">1 award · 2025</span><span class="funder-program">Alternative Textbook Grant</span></div>
-  </div>
+  <a class="funder" href="https://www.ou.edu/icast/" title="OU ICAST"><img src="/assets/img/awards/icast.png" alt="OU ICAST"></a>
+  <a class="funder" href="https://www.ou.edu/research-norman/centers-institutes/cross-cutting-foundations/art-translational-research" title="NSF ART InTRO"><img src="/assets/img/awards/nsf.png" alt="NSF ART InTRO"></a>
+  <a class="funder" href="https://acesonline.net/aces-research-grant-news/" title="ACES"><img src="/assets/img/awards/aces.png" alt="ACES"></a>
+  <a class="funder" href="https://libraries.ou.edu/our-libraries/news/ou-libraries-awards-alternative-textbook-grants" title="OU Libraries"><img src="/assets/img/awards/oulibraries.png" alt="OU Libraries"></a>
 </div>
 
 ## Compute & Industry Support {#support}
 
 <div class="funder-grid">
-  <div class="funder">
-    <div class="funder-logo"><img src="/assets/img/awards/nairr.png" alt=""></div>
-    <div class="funder-text"><span class="funder-name"><a href="https://nairrpilot.org/">NAIRR Pilot</a></span><span class="funder-count">1 award · 2026</span><span class="funder-program">Computing allocation</span></div>
-  </div>
-  <div class="funder">
-    <div class="funder-logo"><img src="/assets/img/awards/modal.png" alt=""></div>
-    <div class="funder-text"><span class="funder-name"><a href="https://modal.com/">Modal</a></span><span class="funder-count">1 award · 2026</span><span class="funder-program">Computing credits</span></div>
-  </div>
-  <div class="funder">
-    <div class="funder-logo"><img src="/assets/img/awards/thinkingmachines.png" alt=""></div>
-    <div class="funder-text"><span class="funder-name"><a href="https://thinkingmachines.ai/blog/tinker-research-and-teaching-grants/">Thinking Machines</a></span><span class="funder-count">1 award · 2025</span><span class="funder-program">Tinker Teaching Grant</span></div>
-  </div>
-  <div class="funder">
-    <div class="funder-logo"><img src="/assets/img/awards/nvidia.png" alt=""></div>
-    <div class="funder-text"><span class="funder-name"><a href="https://www.nvidia.com/en-us/industries/higher-education-research/academic-grant-program/">NVIDIA</a></span><span class="funder-count">1 award · 2025</span><span class="funder-program">Academic Grant (4 GPUs)</span></div>
-  </div>
-  <div class="funder">
-    <div class="funder-logo"><img src="/assets/img/awards/access.png" alt=""></div>
-    <div class="funder-text"><span class="funder-name"><a href="https://access-ci.org/">NSF ACCESS</a></span><span class="funder-count">1 award · 2025</span><span class="funder-program">GPU credits</span></div>
-  </div>
+  <a class="funder" href="https://nairrpilot.org/" title="NAIRR Pilot"><img src="/assets/img/awards/nairr.png" alt="NAIRR Pilot"></a>
+  <a class="funder" href="https://modal.com/" title="Modal"><img src="/assets/img/awards/modal.png" alt="Modal"></a>
+  <a class="funder" href="https://thinkingmachines.ai/blog/tinker-research-and-teaching-grants/" title="Thinking Machines"><img src="/assets/img/awards/thinkingmachines.png" alt="Thinking Machines"></a>
+  <a class="funder" href="https://www.nvidia.com/en-us/industries/higher-education-research/academic-grant-program/" title="NVIDIA"><img src="/assets/img/awards/nvidia.png" alt="NVIDIA"></a>
+  <a class="funder" href="https://access-ci.org/" title="NSF ACCESS"><img src="/assets/img/awards/access.png" alt="NSF ACCESS"></a>
 </div>
