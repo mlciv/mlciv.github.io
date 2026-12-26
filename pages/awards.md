@@ -22,7 +22,7 @@ header : no
 @media (max-width:600px) { .funder-grid { grid-template-columns:1fr; } }
 </style>
 
-Research funding and computing support by sponsor. Not every grant is listed here; project details are shared on request.
+Research funding and computing support by sponsor.
 
 <div class="fund-stats">
   <a href="#grants"><span class="num">6</span><span class="lbl">research grants</span></a>
