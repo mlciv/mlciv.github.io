@@ -101,7 +101,8 @@ article a:hover { color: var(--accent-ink); }
   color: var(--ink);
 }
 
-@media only screen and (min-width: 40.063em) {
+/* same breakpoint as the theme's menu: below it the menu is a dropdown list */
+@media only screen and (min-width: 64.063em) {
   .top-bar-section ul.left > li.su-thumb { display: block; }
   .top-bar-section ul.left {
     position: relative;
@@ -111,6 +112,9 @@ article a:hover { color: var(--accent-ink); }
     box-shadow: var(--well-sm);
   }
   .top-bar-section ul.left > li { background: transparent; }
+  /* the theme indents every list item 20px; the first link and the thumb sit flush */
+  .top-bar-section ul.left > li:first-child,
+  .top-bar-section ul.left > li.su-thumb + li { margin-left: 0; }
   .top-bar-section ul.left > li:not(.has-form) > a:not(.button) {
     position: relative;
     z-index: 1;
@@ -135,6 +139,7 @@ article a:hover { color: var(--accent-ink); }
     position: absolute;
     top: 0;
     left: 0;
+    margin: 0;
     border-radius: 999px;
     background: var(--face);
     box-shadow: var(--raise-sm);
