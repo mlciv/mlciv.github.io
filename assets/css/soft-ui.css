@@ -1,0 +1,316 @@
+/* Soft-UI skin: one cool-grey surface, raised cards and inset wells made
+   from a light and a dark shadow, a single orange accent.
+   Loaded after the theme stylesheets and only overrides them. */
+
+:root {
+  --bg: #e9edf2;
+  --ink: #23272e;
+  --muted: #5f6877;
+  --accent: #f26a1b;
+  --accent-ink: #b0450b;
+  --hi: rgba(255, 255, 255, 0.95);
+  --lo: rgba(160, 172, 192, 0.55);
+  --raise: -6px -6px 14px var(--hi), 6px 6px 16px var(--lo);
+  --raise-sm: -3px -3px 8px var(--hi), 3px 3px 9px var(--lo);
+  --well: inset 3px 3px 7px var(--lo), inset -3px -3px 7px var(--hi);
+  --radius: 22px;
+  --sans: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+/* ---------- base ---------- */
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--sans);
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+article h1 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin: 2.75rem 0 1rem;
+}
+article h1:not(:empty)::before {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 0.9em;
+  margin-right: 0.6rem;
+  border-radius: 2px;
+  background: var(--accent);
+  vertical-align: -0.08em;
+}
+article header h1:empty { display: none; }
+article h2 { font-size: 1.3rem; font-weight: 600; margin: 2.25rem 0 0.9rem; }
+article h3 { font-size: 1.05rem; font-weight: 600; color: var(--muted); margin-top: 1.75rem; }
+
+article a,
+article a:visited {
+  color: var(--ink);
+  border-bottom: 0;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+article a:hover { color: var(--accent-ink); }
+
+/* ---------- navigation: a segmented control ---------- */
+#navigation,
+.top-bar,
+.top-bar.expanded .title-area,
+.top-bar-section ul,
+.top-bar-section ul li {
+  background: var(--bg);
+}
+#navigation { box-shadow: 0 6px 16px rgba(160, 172, 192, 0.25); }
+.top-bar { height: 4rem; line-height: 4rem; }
+.top-bar .name { height: 4rem; }
+.top-bar .name h1 { line-height: 4rem; font-family: var(--sans); }
+.top-bar .name h1 a {
+  font-family: var(--sans);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  width: auto;
+}
+.top-bar-section li.divider { display: none; }
+.top-bar-section li:not(.has-form) a:not(.button) {
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+.top-bar-section li:not(.has-form) a:not(.button):hover {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+@media only screen and (min-width: 40.063em) {
+  .top-bar-section ul.left {
+    margin: 0.75rem 0 0 1rem;
+    padding: 4px;
+    border-radius: 999px;
+    box-shadow: var(--well);
+  }
+  .top-bar-section ul.left > li { background: transparent; }
+  .top-bar-section ul.left > li:not(.has-form) > a:not(.button) {
+    line-height: 2rem;
+    height: 2rem;
+    padding: 0 1.1rem;
+    border-radius: 999px;
+  }
+  .top-bar-section ul.left > li:not(.has-form) > a:not(.button):hover,
+  .top-bar-section ul.left > li.active:not(.has-form) > a:not(.button) {
+    background: var(--bg);
+    color: var(--ink);
+    box-shadow: var(--raise-sm);
+  }
+}
+
+/* ---------- profile card ---------- */
+.research-index .row.t30 > .columns > .row:first-child {
+  margin: 0.5rem 0 2rem;
+  padding: 1.5rem 1rem;
+  border-radius: 28px;
+  box-shadow: var(--raise);
+  color: var(--muted);
+}
+.research-index .row.t30 > .columns > .row:first-child img {
+  border-radius: 18px;
+  box-shadow: var(--raise-sm);
+}
+.research-index .row.t30 > .columns > .row:first-child h4 {
+  font-size: 2.6rem;
+  font-weight: 300;
+  line-height: 1.1;
+  margin-bottom: 0.5rem;
+}
+.research-index .row.t30 > .columns > .row:first-child a { color: var(--ink); }
+#profile-right { width: 100%; padding-left: 0; margin-top: 0.9rem; }
+#profile-right ul.inline-list { overflow: visible; margin-bottom: 0; }
+#profile-right ul.inline-list > li { margin: 0 0 0.6rem 1.375rem; }
+#profile-right ul.inline-list > li > a {
+  width: 44px;
+  height: 44px;
+  line-height: 44px;
+  font-size: 20px;
+  text-align: center;
+  border-radius: 50%;
+  color: var(--ink);
+  box-shadow: var(--raise-sm);
+  transition: box-shadow 0.15s ease, color 0.15s ease;
+}
+#profile-right ul.inline-list > li > a:hover {
+  color: var(--accent);
+  box-shadow: var(--well);
+}
+
+/* ---------- research directions: three raised cards ---------- */
+#research-interests + p + ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+  margin: 1.5rem 0 0;
+  list-style: none;
+}
+#research-interests + p + ul > li {
+  margin: 0;
+  padding: 1.25rem 1.4rem;
+  border-radius: var(--radius);
+  box-shadow: var(--raise);
+  font-size: 0.95rem;
+}
+#research-interests + p + ul > li > strong:first-child {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- news: an inset well ---------- */
+ul.scrollable {
+  max-height: 280px;
+  margin-left: 0;
+  padding: 1rem 1.25rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--bg);
+  box-shadow: var(--well);
+  list-style: none;
+  scrollbar-width: thin;
+  scrollbar-color: #b9c2d0 transparent;
+}
+ul.scrollable > li {
+  position: relative;
+  margin: 0;
+  padding: 0.3rem 0 0.3rem 1.1rem;
+  font-size: 0.95rem;
+}
+ul.scrollable > li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.95em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* ---------- publications ---------- */
+ul.bibliography { margin-left: 0; }
+.bibliography li {
+  margin: 0 0 0.9rem;
+  padding: 0.9rem 1rem;
+  border-left: 0;
+  border-radius: 18px;
+  background: var(--bg);
+  box-shadow: var(--raise-sm);
+  font-size: 0.95rem;
+  transition: box-shadow 0.15s ease;
+}
+.bibliography li:hover {
+  background: var(--bg);
+  box-shadow: var(--raise);
+}
+.conference-badge {
+  border-radius: 999px;
+  padding: 4px 10px;
+  box-shadow: 2px 2px 5px var(--lo);
+}
+.content-column pre {
+  margin-top: 0.5rem;
+  padding: 0.75rem 1rem;
+  border: 0;
+  border-radius: 14px;
+  background: var(--bg);
+  box-shadow: var(--well);
+  font-family: var(--mono);
+}
+
+/* ---------- awards page ---------- */
+article .fund-stats a,
+article .funder-grid .funder {
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--bg);
+  box-shadow: var(--raise);
+  text-decoration: none;
+}
+article .fund-stats .num { font-weight: 300; color: var(--ink); }
+article .fund-stats .lbl { color: var(--muted); }
+
+/* ---------- forms ---------- */
+article input[type="text"] {
+  border: 0;
+  border-radius: 999px;
+  padding: 0 1.1rem;
+  background: var(--bg);
+  box-shadow: var(--well);
+}
+
+/* ---------- footer ---------- */
+#up-to-top { padding-top: 80px; }
+#up-to-top a {
+  display: inline-block;
+  width: 44px;
+  height: 44px;
+  line-height: 44px;
+  padding: 0;
+  text-align: center;
+  border-radius: 50%;
+  color: var(--ink);
+  box-shadow: var(--raise-sm);
+}
+#up-to-top a:hover { background: var(--bg); color: var(--accent); box-shadow: var(--well); }
+#footer,
+#subfooter {
+  background: var(--bg);
+  color: var(--muted);
+}
+#footer { box-shadow: inset 0 8px 14px -10px var(--lo); }
+#footer h4, #footer h5 {
+  color: var(--ink);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-shadow: none;
+}
+#footer p, #footer li { text-shadow: none; }
+#footer a { color: var(--ink); }
+#footer a:hover { color: var(--accent-ink); }
+#subfooter ul.inline-list { overflow: visible; margin-left: -0.9rem; }
+#subfooter ul.inline-list > li { margin: 0 0 0.8rem 0.9rem; }
+#subfooter .credits a { color: var(--muted); }
+#subfooter .credits a:hover { color: var(--ink); }
+#subfooter .social-icons li a {
+  width: 40px;
+  line-height: 40px;
+  font-size: 1.1rem;
+  color: var(--ink);
+  background: var(--bg);
+  box-shadow: var(--raise-sm);
+}
+#subfooter .social-icons li a:hover {
+  color: var(--accent);
+  background: var(--bg);
+  box-shadow: var(--well);
+}
+
+/* ---------- small screens ---------- */
+@media only screen and (max-width: 40em) {
+  .research-index .row.t30 > .columns > .row:first-child img { max-width: 132px; }
+  .research-index .row.t30 > .columns > .row:first-child h4 { font-size: 2rem; margin-top: 1rem; }
+  .bibliography li { padding: 0.75rem 0.85rem; }
+}
