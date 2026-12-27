@@ -5,6 +5,13 @@
   if (!nav) return;
   var links = [].slice.call(nav.querySelectorAll(":scope > li:not(.has-form) > a"));
   var here = nav.querySelector(":scope > li.active > a");
+  // the theme does not mark "Home" on the home page, so match the address too
+  if (!here) {
+    var path = location.pathname.replace(/index\.html$/, "");
+    here = links.filter(function (a) {
+      return a.host === location.host && a.pathname === path;
+    })[0];
+  }
   var thumb = document.createElement("li");
   thumb.className = "su-thumb";
   thumb.setAttribute("aria-hidden", "true");
