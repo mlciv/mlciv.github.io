@@ -1,18 +1,23 @@
-/* Soft-UI skin: one cool-grey surface, raised cards and inset wells made
-   from a light and a dark shadow, a single orange accent.
-   Loaded after the theme stylesheets and only overrides them. */
+/* Soft-UI skin: one cool-grey surface; cards are lighter slabs lit from the
+   top-left, wells are cut into it, orange is kept for small marks.
+   Loaded after the theme stylesheets and only overrides them.
+   The sliding menu thumb is assets/js/soft-ui.js. */
 
 :root {
-  --bg: #e9edf2;
-  --ink: #23272e;
-  --muted: #5f6877;
-  --accent: #f26a1b;
-  --accent-ink: #b0450b;
-  --hi: rgba(255, 255, 255, 0.95);
-  --lo: rgba(160, 172, 192, 0.55);
-  --raise: -6px -6px 14px var(--hi), 6px 6px 16px var(--lo);
-  --raise-sm: -3px -3px 8px var(--hi), 3px 3px 9px var(--lo);
-  --well: inset 3px 3px 7px var(--lo), inset -3px -3px 7px var(--hi);
+  --bg: #e1e4ea;
+  --face: #eceef2;
+  --ink: #262a31;
+  --muted: #566070;
+  --accent: #f0653a;
+  --accent-ink: #a83c10;
+  --hi: rgba(255, 255, 255, 0.92);
+  --lo: rgba(163, 174, 194, 0.72);
+  --raise: -10px -10px 24px var(--hi), 12px 12px 28px var(--lo);
+  --raise-md: -6px -6px 14px var(--hi), 7px 7px 16px var(--lo);
+  --raise-sm: -3px -3px 8px var(--hi), 4px 4px 10px var(--lo);
+  --well: inset 4px 4px 9px var(--lo), inset -4px -4px 9px var(--hi);
+  --well-sm: inset 2px 2px 5px var(--lo), inset -2px -2px 5px var(--hi);
+  --ease: 0.28s cubic-bezier(0.3, 0.7, 0.2, 1);
   --radius: 22px;
   --sans: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -69,7 +74,7 @@ article a:hover { color: var(--accent-ink); }
 .top-bar-section ul li {
   background: var(--bg);
 }
-#navigation { box-shadow: 0 6px 16px rgba(160, 172, 192, 0.25); }
+#navigation { box-shadow: 0 8px 18px rgba(163, 174, 194, 0.32); }
 .top-bar { height: 4rem; line-height: 4rem; }
 .top-bar .name { height: 4rem; }
 .top-bar .name h1 { line-height: 4rem; font-family: var(--sans); }
@@ -81,6 +86,7 @@ article a:hover { color: var(--accent-ink); }
   width: auto;
 }
 .top-bar-section li.divider { display: none; }
+.top-bar-section li.su-thumb { display: none; }
 .top-bar-section li:not(.has-form) a:not(.button) {
   background: transparent;
   color: var(--muted);
@@ -96,24 +102,45 @@ article a:hover { color: var(--accent-ink); }
 }
 
 @media only screen and (min-width: 40.063em) {
+  .top-bar-section ul.left > li.su-thumb { display: block; }
   .top-bar-section ul.left {
+    position: relative;
     margin: 0.75rem 0 0 1rem;
     padding: 4px;
     border-radius: 999px;
-    box-shadow: var(--well);
+    box-shadow: var(--well-sm);
   }
   .top-bar-section ul.left > li { background: transparent; }
   .top-bar-section ul.left > li:not(.has-form) > a:not(.button) {
+    position: relative;
+    z-index: 1;
     line-height: 2rem;
     height: 2rem;
     padding: 0 1.1rem;
     border-radius: 999px;
+    transition: color var(--ease);
   }
   .top-bar-section ul.left > li:not(.has-form) > a:not(.button):hover,
   .top-bar-section ul.left > li.active:not(.has-form) > a:not(.button) {
-    background: var(--bg);
+    background: transparent;
     color: var(--ink);
+  }
+  /* without the script, the current page and the hovered link are raised in place */
+  .top-bar-section ul.left:not(.su-js) > li:not(.has-form) > a:not(.button):hover,
+  .top-bar-section ul.left:not(.su-js) > li.active:not(.has-form) > a:not(.button) {
+    background: var(--face);
     box-shadow: var(--raise-sm);
+  }
+  .top-bar-section ul.left > li.su-thumb {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-radius: 999px;
+    background: var(--face);
+    box-shadow: var(--raise-sm);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform var(--ease), width var(--ease), opacity var(--ease);
   }
 }
 
@@ -122,12 +149,13 @@ article a:hover { color: var(--accent-ink); }
   margin: 0.5rem 0 2rem;
   padding: 1.5rem 1rem;
   border-radius: 28px;
+  background: var(--face);
   box-shadow: var(--raise);
   color: var(--muted);
 }
 .research-index .row.t30 > .columns > .row:first-child img {
   border-radius: 18px;
-  box-shadow: var(--raise-sm);
+  box-shadow: var(--raise-md);
 }
 .research-index .row.t30 > .columns > .row:first-child h4 {
   font-size: 2.6rem;
@@ -148,11 +176,11 @@ article a:hover { color: var(--accent-ink); }
   border-radius: 50%;
   color: var(--ink);
   box-shadow: var(--raise-sm);
-  transition: box-shadow 0.15s ease, color 0.15s ease;
+  transition: box-shadow var(--ease), color var(--ease);
 }
 #profile-right ul.inline-list > li > a:hover {
   color: var(--accent);
-  box-shadow: var(--well);
+  box-shadow: var(--well-sm);
 }
 
 /* ---------- research directions: three raised cards ---------- */
@@ -167,8 +195,14 @@ article a:hover { color: var(--accent-ink); }
   margin: 0;
   padding: 1.25rem 1.4rem;
   border-radius: var(--radius);
+  background: var(--face);
   box-shadow: var(--raise);
   font-size: 0.95rem;
+  transition: box-shadow var(--ease), transform var(--ease);
+}
+#research-interests + p + ul > li:hover {
+  transform: translateY(-2px);
+  box-shadow: -12px -12px 28px var(--hi), 16px 16px 34px var(--lo);
 }
 #research-interests + p + ul > li > strong:first-child {
   display: block;
@@ -185,11 +219,11 @@ ul.scrollable {
   padding: 1rem 1.25rem;
   border: 0;
   border-radius: var(--radius);
-  background: var(--bg);
+  background: var(--face);
   box-shadow: var(--well);
   list-style: none;
   scrollbar-width: thin;
-  scrollbar-color: #b9c2d0 transparent;
+  scrollbar-color: #aab3c2 transparent;
 }
 ul.scrollable > li {
   position: relative;
@@ -215,14 +249,15 @@ ul.bibliography { margin-left: 0; }
   padding: 0.9rem 1rem;
   border-left: 0;
   border-radius: 18px;
-  background: var(--bg);
+  background: var(--face);
   box-shadow: var(--raise-sm);
   font-size: 0.95rem;
-  transition: box-shadow 0.15s ease;
+  transition: box-shadow var(--ease), transform var(--ease);
 }
 .bibliography li:hover {
-  background: var(--bg);
-  box-shadow: var(--raise);
+  background: var(--face);
+  transform: translateY(-1px);
+  box-shadow: var(--raise-md);
 }
 .conference-badge {
   border-radius: 999px;
@@ -234,8 +269,8 @@ ul.bibliography { margin-left: 0; }
   padding: 0.75rem 1rem;
   border: 0;
   border-radius: 14px;
-  background: var(--bg);
-  box-shadow: var(--well);
+  background: var(--face);
+  box-shadow: var(--well-sm);
   font-family: var(--mono);
 }
 
@@ -244,10 +279,18 @@ article .fund-stats a,
 article .funder-grid .funder {
   border: 0;
   border-radius: var(--radius);
-  background: var(--bg);
-  box-shadow: var(--raise);
+  background: var(--face);
+  box-shadow: var(--raise-md);
   text-decoration: none;
+  transition: box-shadow var(--ease), transform var(--ease);
 }
+article .fund-stats a:hover,
+article .funder-grid .funder:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--raise);
+}
+article .fund-stats a:active { transform: none; box-shadow: var(--well); }
+article .funder-grid .funder img { mix-blend-mode: multiply; }
 article .fund-stats .num { font-weight: 300; color: var(--ink); }
 article .fund-stats .lbl { color: var(--muted); }
 
@@ -256,8 +299,8 @@ article input[type="text"] {
   border: 0;
   border-radius: 999px;
   padding: 0 1.1rem;
-  background: var(--bg);
-  box-shadow: var(--well);
+  background: var(--face);
+  box-shadow: var(--well-sm);
 }
 
 /* ---------- footer ---------- */
@@ -270,10 +313,12 @@ article input[type="text"] {
   padding: 0;
   text-align: center;
   border-radius: 50%;
+  background: var(--face);
   color: var(--ink);
   box-shadow: var(--raise-sm);
+  transition: box-shadow var(--ease), color var(--ease);
 }
-#up-to-top a:hover { background: var(--bg); color: var(--accent); box-shadow: var(--well); }
+#up-to-top a:hover { background: var(--face); color: var(--accent); box-shadow: var(--well-sm); }
 #footer,
 #subfooter {
   background: var(--bg);
@@ -299,13 +344,14 @@ article input[type="text"] {
   line-height: 40px;
   font-size: 1.1rem;
   color: var(--ink);
-  background: var(--bg);
+  background: var(--face);
   box-shadow: var(--raise-sm);
+  transition: box-shadow var(--ease), color var(--ease);
 }
 #subfooter .social-icons li a:hover {
   color: var(--accent);
-  background: var(--bg);
-  box-shadow: var(--well);
+  background: var(--face);
+  box-shadow: var(--well-sm);
 }
 
 /* ---------- small screens ---------- */
